@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Yılbaşı Çekilişi 🎄</title>
+<meta name="claude:search" content="Arkadaş grubu için süslü yılbaşı çekilişi (Secret Santa) sayfası. Kişi kendi adını seçer, hediye kutusuna basar ve hediye alacağı kişiyi görür. Gece gökyüzü, kar yağışı, yanıp sönen ışıklar ve konfeti animasyonları vardır.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--gold:#ffd86b;--red:#e53935;--green:#2e9e5b;--tx:#fff;--mu:#b9c4e6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#2a3a7a 0%,transparent 60%),linear-gradient(#0a1530,#1a1f4d 55%,#3b1b48);background-color:#0a1530;overflow-x:hidden;display:flex;justify-content:center}
+#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:4;pointer-events:none;padding-top:env(safe-area-inset-top,0px)}
+.lights i{width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:6px;animation:bl 1.6s infinite alternate;box-shadow:0 0 12px 3px currentColor;background:currentColor;position:relative}
+.lights i::before{content:"";position:absolute;top:-6px;left:4px;width:4px;height:7px;background:#223}
+@keyframes bl{from{opacity:.35}to{opacity:1}}
+.w{position:relative;z-index:3;width:100%;max-width:440px;padding:48px 18px 40px;text-align:center}
+.tree{font-size:64px;display:inline-block;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,216,107,.5))}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:36px;margin:6px 0 4px;background:linear-gradient(90deg,#ffe9a6,#ffb347,#ffe9a6);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+.sub{color:var(--mu);margin:0 0 22px;font-size:15px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:24px;padding:20px;margin-bottom:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.lbl{font-size:14px;color:var(--mu);margin-bottom:14px;letter-spacing:.3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chip{padding:12px 4px;border-radius:16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--tx);font-size:16px;font-weight:600;cursor:pointer;transition:.2s}
+.chip span{display:block;font-size:26px;margin-bottom:2px}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{border-color:var(--gold);background:linear-gradient(160deg,#e53935,#b71c1c);box-shadow:0 0 20px rgba(229,57,53,.6);transform:scale(1.05)}
+.hi{min-height:24px;color:var(--gold);margin-top:14px;font-weight:600}
+.gift{font-size:84px;line-height:1;cursor:pointer;display:inline-block;filter:drop-shadow(0 0 18px rgba(255,216,107,.45));animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.gift.shake{animation:sh .35s infinite}
+@keyframes sh{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.go{width:100%;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,#43c978,#1f8f4e);color:#fff;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(46,158,91,.45);margin-top:10px}
+.go:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.res{display:none}
+.res.show{display:block;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.name{font-family:Georgia,serif;font-size:52px;font-weight:700;margin:6px 0;background:linear-gradient(90deg,#fff3c4,#ffc94d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hint{font-size:13px;color:var(--mu)}
+.foot{color:var(--mu);font-size:13px;margin-top:8px}
+</style></head><body>
+<canvas id="cv"></canvas><div class="lights" id="li"></div>
+<div class="w">
+<div class="tree">🎄</div>
+<h1>Yılbaşı Çekilişi</h1>
+<p class="sub">İsmini seç, hediyeye dokun. Sonucu sadece sen görürsün 🤫</p>
+<div class="card"><div class="lbl">Sen kimsin?</div><div class="grid" id="g"></div><div class="hi" id="hi"></div></div>
+<div class="card">
+<div class="gift" id="gf">🎁</div>
+<button class="go" id="b" disabled>✨ Çekilişi Yap</button>
+<div class="res" id="r"><div class="lbl" style="margin-top:18px">Hediye alacağın kişi</div><div class="name" id="o"></div><div class="hint">Kimseye söyleme! Tekrar basarsan aynı kişi çıkar.</div></div>
+</div>
+<div class="foot">Mutlu yıllar 🎆 ⛄ 🔔</div>
+</div>
+<script>
+const M=JSON.parse(atob("eyJOZXYiOiAiUmFiIiwgIlJhYiI6ICJNZWQiLCAiTWVkIjogIkViciIsICJFYnIiOiAiQ2VyIiwgIkNlciI6ICJCZXl6IiwgIkJleXoiOiAiTmV2In0="));
+const E={Cer:"🦌",Ebr:"⛄",Med:"🎅",Rab:"🧝",Beyz:"🔔",Nev:"⭐"};
+const N=Object.keys(M);let me=null,busy=false;
+const $=id=>document.getElementById(id);
+const g=$("g"),b=$("b"),r=$("r"),o=$("o"),gf=$("gf"),hi=$("hi");
+N.forEach(n=>{const c=document.createElement("button");c.className="chip";c.innerHTML="<span>"+(E[n]||"🎁")+"</span>"+n;
+c.onclick=()=>{if(busy)return;me=n;[...g.children].forEach(x=>x.classList.toggle("on",x===c));b.disabled=false;r.classList.remove("show");hi.textContent="Merhaba "+n+"! 🎉"};g.appendChild(c)});
+const cols=["#ff5252","#ffd86b","#69f0ae","#40c4ff","#ff80ab"];
+const li=$("li");for(let i=0;i<14;i++){const e=document.createElement("i");e.style.color=cols[i%5];e.style.animationDelay=(i*.23)+"s";li.appendChild(e)}
+const cv=$("cv"),x=cv.getContext("2d");let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+const S=[];for(let i=0;i<70;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.1,d:Math.random()*6});
+function confetti(){for(let i=0;i<120;i++)P.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*14,vy:-4-Math.random()*10,s:4+Math.random()*6,c:cols[i%5],a:Math.random()*6,l:100+Math.random()*60})}
+function fr(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";
+S.forEach(s=>{s.y+=s.v;s.d+=.02;s.x+=Math.sin(s.d)*.5;if(s.y>H){s.y=-5;s.x=Math.random()*W}x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});
+P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.vx*=.99;p.a+=.2;p.l--;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.min(1,p.l/30);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+requestAnimationFrame(fr)}fr();
+function draw(){if(!me||busy)return;busy=true;b.disabled=true;r.classList.remove("show");gf.classList.add("shake");
+let t=0;const iv=setInterval(()=>{o.textContent=N[Math.floor(Math.random()*N.length)];r.classList.add("show");t++;
+if(t>20){clearInterval(iv);gf.classList.remove("shake");o.textContent=(E[M[me]]||"🎅")+" "+M[me];r.classList.remove("show");void r.offsetWidth;r.classList.add("show");confetti();busy=false;b.disabled=false}},90)}
+b.onclick=draw;gf.onclick=()=>{if(!me){hi.textContent="Önce ismini seç 👆"}else draw()};
+</script></body></html>
